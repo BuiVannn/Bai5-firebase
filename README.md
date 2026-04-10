@@ -1,16 +1,19 @@
 # Movie Ticket App (Kotlin + Firebase)
 
-Ứng dụng đặt vé xem phim sử dụng Android Views + Firebase.
+Ứng dụng đặt vé xem phim dùng Android Views + Firebase.
 
-## Chức năng đã triển khai
+## Chức năng đã làm
 
-- Firebase Authentication (Email/Password): đăng ký, đăng nhập, đăng xuất
-- Danh sách phim từ Firestore (`movies`)
-- Chi tiết phim + danh sách suất chiếu từ Firestore (`showtimes`)
+- Đăng ký/đăng nhập Firebase Authentication (Email/Password)
+- Hiển thị danh sách phim từ Firestore (`movies`)
+- Xem chi tiết phim + suất chiếu (`showtimes`)
 - Đặt vé và lưu Firestore (`tickets`)
-- Màn hình "Vé của tôi" theo user hiện tại
-- Màn hình profile user từ Firestore (`users`)
-- FCM client: lấy token, lưu token vào `users/{uid}`, nhận notification
+- Xem danh sách "Vé của tôi" theo `userId` hiện tại
+- Xem profile từ Firestore (`users`)
+- Nhận thông báo:
+  - FCM test message từ Firebase Console
+  - Local notification ngay khi đặt vé thành công
+  - Local reminder tới giờ chiếu sau khi đặt vé
 
 ## Cấu trúc Firebase
 
@@ -20,69 +23,58 @@
 - `showtimes/{showtimeId}`
 - `tickets/{ticketId}`
 
+## Cấu trúc thư mục project
+
+```text
+Bai05_Firebase/
+├── app/
+├── firebase/
+│   └── firestore.rules
+├── gradle/
+├── screenshots/
+│   ├── authen.jpg
+│   ├── danh sách phim.jpg
+│   ├── database.png
+│   ├── profile.jpg
+│   ├── thông báo.jpg
+│   ├── vé của tôi.jpg
+│   ├── đăng ký.jpg
+│   └── đăng nhập.jpg
+└── README.md
+```
+
 ## Cài đặt Firebase
 
 1. Tạo Firebase project trên Firebase Console.
-2. Add Android app với package: `com.buivan.bai05_firebase`.
-3. Tải file `google-services.json` và đặt vào:
-   - `app/google-services.json`
-4. Bật:
+2. Add Android app package: `com.buivan.bai05_firebase`.
+3. Tải `google-services.json` và đặt vào `app/google-services.json`.
+4. Bật các dịch vụ:
    - Authentication -> Email/Password
    - Firestore Database
    - Cloud Messaging
 5. Sync Gradle và chạy app.
 
-## Dữ liệu mẫu khởi tạo
+## Dữ liệu mẫu cần có để test
 
-### movies
+Tạo dữ liệu cho các collection:
 
-```json
-{
-  "title": "Avengers",
-  "genre": "Action",
-  "duration": 120,
-  "description": "Nội dung phim...",
-  "posterUrl": "https://...",
-  "status": "now_showing"
-}
-```
+- `movies`
+- `theaters`
+- `showtimes`
 
-### theaters
+Collection `users` và `tickets` sẽ được app tự tạo khi đăng ký/đặt vé.
 
-```json
-{
-  "name": "CGV Vincom",
-  "address": "Thu Duc, HCM",
-  "city": "HCM"
-}
-```
+## Firestore rules
 
-### showtimes
+File mẫu: `firebase/firestore.rules`
 
-```json
-{
-  "movieId": "movie01",
-  "theaterId": "theater01",
-  "roomName": "Room 2",
-  "startTime": "Timestamp",
-  "price": 90000
-}
-```
+## Ảnh minh chứng hiện có
 
-## Firestore rules mẫu
-
-Xem file: `firebase/firestore.rules`
-
-## Ảnh minh chứng cần thêm vào thư mục `screenshots/`
-
-- `login.png`
-- `register.png`
-- `home.png`
-- `movie_detail.png`
-- `booking.png`
-- `my_tickets.png`
-- `profile.png`
-- `firebase_auth_users.png`
-- `firebase_firestore_collections.png`
-- `notification.png`
-# Bai5-firebase
+- `screenshots/đăng nhập.jpg`
+- `screenshots/đăng ký.jpg`
+- `screenshots/danh sách phim.jpg`
+- `screenshots/vé của tôi.jpg`
+- `screenshots/profile.jpg`
+- `screenshots/thông báo.jpg`
+- `screenshots/database.png`
+- `screenshots/authen.jpg`
